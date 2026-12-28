@@ -1,0 +1,11 @@
+node_modules/
+dist/
+target/
+*.log
+.env*
+*.pfx
+.vercel/
+demo/frames/
+demo/shots/
+.claude/
+docs/LOCAL.md

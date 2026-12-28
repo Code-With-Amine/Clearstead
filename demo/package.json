@@ -1,0 +1,10 @@
+{
+  "name": "clearstead-demo",
+  "private": true,
+  "version": "0.1.0",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "description": "Records the demo video from the real interface with sample data.",
+  "scripts": { "shots": "node shots.mjs", "record": "node record.mjs" },
+  "devDependencies": { "playwright-core": "1.57.0" }
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Clearstead demo stage</title>
+<style>
+  @font-face { font-family: Readex; font-weight: 160 700; src: url('../app/node_modules/@fontsource-variable/readex-pro/files/readex-pro-latin-wght-normal.woff2'); }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1920px; height: 1080px; overflow: hidden; font-family: Readex; color: #142a33;
+    background: radial-gradient(1200px 800px at 8% -6%, rgb(110 206 195 / .75), transparent 70%), radial-gradient(1300px 900px at 102% 108%, rgb(146 158 243 / .8), transparent 70%), #e2edef; }
+  #caption { position: absolute; top: 40px; inset-inline: 0; text-align: center; font-size: 42px; font-weight: 500; line-height: 1.2; transition: opacity .3s; }
+  #caption small { display: block; min-height: 32px; margin-top: 4px; font-size: 24px; font-weight: 400; color: #3f5761; }
+  #window { position: absolute; left: 210px; top: 156px; width: 1500px; height: 876px; border-radius: 22px; overflow: hidden;
+    box-shadow: 0 50px 110px rgb(32 52 98 / .3), 0 0 0 1px rgb(20 42 51 / .1); transition: opacity .7s, transform .9s cubic-bezier(.2,.7,.2,1); }
+  iframe { width: 1250px; height: 730px; border: 0; transform: scale(1.2); transform-origin: 0 0; }
+  #card { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; transition: opacity .6s; }
+  #card svg { width: 168px; margin-bottom: 40px; }
+  #card h1 { font-size: 104px; font-weight: 500; line-height: 1.1; }
+  #card p { margin-top: 20px; font-size: 40px; color: #3f5761; }
+  #cursor { position: absolute; left: 0; top: 0; width: 38px; z-index: 9; filter: drop-shadow(0 3px 5px rgb(10 24 32 / .35)); }
+  #pulse { position: absolute; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; border: 4px solid #08746e; opacity: 0; z-index: 8; }
+  #cursor, #pulse, #card, #caption { pointer-events: none; }
+  .card #window { opacity: 0; transform: translateY(46px) scale(.97); }
+  .card #caption, .card #cursor { opacity: 0 !important; }
+  body:not(.card) #card { opacity: 0; }
+</style>
+<body class="card">
+  <p id="caption"></p>
+  <div id="window"><iframe src="http://localhost:1420"></iframe></div>
+  <div id="card">
+    <svg viewBox="0 0 32 32"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#0a7d76" /><stop offset="1" stop-color="#4450c4" /></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#g)" /><rect x="5.5" y="11.5" width="21" height="9" rx="3" fill="#fff" /><rect x="7.5" y="13.5" width="8.5" height="5" rx="1.5" fill="#0a7d76" /></svg>
+    <h1></h1><p></p>
+  </div>
+  <div id="pulse"></div>
+  <svg id="cursor" viewBox="0 0 24 24"><path d="M4 2l15 11.5-6.6.9L9 21z" fill="#fff" stroke="#142a33" stroke-width="1.4" stroke-linejoin="round" /></svg>
+</body>
+<script>
+  let at = [1500, 900];
+  const cursor = document.getElementById('cursor');
+  const put = () => (cursor.style.transform = `translate(${at[0] - 6}px, ${at[1] - 3}px)`);
+  put();
+  window.stage = {
+    card(title, line) { document.querySelector('#card h1').textContent = title; document.querySelector('#card p').textContent = line; document.body.classList.add('card'); },
+    app() { document.body.classList.remove('card'); },
+    async caption(text, small = '') {
+      const el = document.getElementById('caption');
+      el.style.opacity = 0; await new Promise((r) => setTimeout(r, 280));
+      el.replaceChildren(text, Object.assign(document.createElement('small'), { textContent: small })); el.style.opacity = 1;
+    },
+    glide(x, y) {
+      const from = at; const far = Math.hypot(x - from[0], y - from[1]);
+      const ms = Math.min(1000, 380 + far * 0.7); const start = performance.now();
+      return new Promise((done) => requestAnimationFrame(function step(now) {
+        const p = Math.min(1, Math.max(0, now - start) / (ms * (window.SLOW ?? 1))); const e = p < .5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2;
+        at = [from[0] + (x - from[0]) * e, from[1] + (y - from[1]) * e]; put();
+        p < 1 ? requestAnimationFrame(step) : done();
+      }));
+    },
+    pulse() { const p = document.getElementById('pulse'); p.style.left = at[0] + 'px'; p.style.top = at[1] + 'px';
+      p.animate([{ opacity: .8, transform: 'scale(.3)' }, { opacity: 0, transform: 'scale(1.15)' }], { duration: 480, easing: 'ease-out' }); },
+  };
+</script>

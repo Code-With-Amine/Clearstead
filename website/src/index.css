@@ -1,0 +1,30 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Readex Pro Variable', 'Segoe UI', sans-serif;
+  --color-mist: #e7f0f1;
+  --color-ink: #142a33;
+  --color-soft: #445b65;
+  --color-line: rgb(20 42 51 / 0.14);
+  --color-teal: #08746e;
+  --color-indigo: #4450c4;
+  --color-deep: #10262f;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+body { @apply bg-mist font-sans text-[17px] leading-relaxed text-ink; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--color-indigo); outline-offset: 3px; border-radius: 6px; }
+h1, h2, .sky p { text-wrap: balance; }
+dialog::backdrop { background: rgb(10 24 32 / 0.55); backdrop-filter: blur(5px); }
+
+.sky {
+  background:
+    radial-gradient(60rem 42rem at 6% -10%, rgb(104 206 194 / 0.72), transparent 70%),
+    radial-gradient(56rem 34rem at 100% 52%, rgb(146 158 243 / 0.62), transparent 70%),
+    linear-gradient(#dcebec 70%, var(--color-mist));
+}
+.accent { background: linear-gradient(120deg, #0a7d76, #4450c4); color: #fff; }
+.accent:hover { filter: brightness(1.08); }
+.frame { box-shadow: 0 40px 90px rgb(32 52 98 / 0.24), 0 0 0 1px rgb(20 42 51 / 0.1); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
