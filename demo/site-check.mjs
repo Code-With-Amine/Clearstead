@@ -24,6 +24,8 @@ async function check(name, options) {
   await page.screenshot({ path: `${out}/${name}-dialog.png` });
   await page.getByRole('button', { name: 'Close' }).click();
   for (let y = 0; y < (await page.evaluate(() => document.body.scrollHeight)); y += 600) { await page.evaluate((v) => scrollTo({ top: v, behavior: 'instant' }), y); await page.waitForTimeout(60); }
+  // Lazy pictures get up to 15 seconds each to arrive.
+  for (const img of await page.locator('img').all()) { await img.scrollIntoViewIfNeeded(); await img.evaluate((i) => i.complete || new Promise((r) => { i.onload = i.onerror = r; setTimeout(r, 15000); })); }
   const broken = await page.evaluate(() => [...document.images].filter((i) => !i.naturalWidth).map((i) => i.src));
   const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));

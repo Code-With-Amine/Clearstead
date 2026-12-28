@@ -4,6 +4,7 @@ Milestone 1 is nearly done.
 
 ## Working
 - All 20 Rust safety tests pass: 14 for the engine, 6 for the admin helper and checked deletion.
+- GitHub Actions builds the installer and portable zip, and runs all tests, on a clean Windows machine. The built installer has not been installed and tried yet.
 - The desktop app opens, shows the real drive and scans the real PC.
 - The desktop app is rebuilt with the new interface and scans the real PC. The full `cargo clippy` check passes.
 - First real clean, 2026-12-28: 47 MB, 309 files deleted, 3 locked files skipped. Chrome's passwords, cookies, history, bookmarks and sessions, and the unticked npm cache, were identical before and after.

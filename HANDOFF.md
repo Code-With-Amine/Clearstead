@@ -8,7 +8,7 @@
 Cleanup works. Leftovers, Unused Apps, Duplicates, Space Lens, startup cleaning, quarantine and disk health have designs but no engine. The desktop app says "not available yet" for them. The demo and website label them as planned and use sample data.
 
 ## Make a release
-1. Set the same version in `app/src-tauri/tauri.conf.json` or `app/src-tauri/Cargo.toml` if it changed, then push.
+1. If the version changed, set it in `Cargo.toml`, then push.
 2. Tag it. GitHub builds the installer, portable zip and checksums into a **draft** release:
    ```
    git tag v0.1.0 && git push origin v0.1.0
